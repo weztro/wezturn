@@ -1,0 +1,104 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.admin == true ||
+        request.auth.token.role == 'admin' ||
+        (exists(/databases/$(database)/documents/adminUsers/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/adminUsers/$(request.auth.uid)).data.role == 'admin')
+      );
+    }
+
+    // Published website configuration (public read, admin write)
+    match /siteSettings/published {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /themes/published {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /animations/published {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /sections/published {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Drafts & publish history (admin only)
+    match /siteSettings/draft {
+      allow read, write: if isAdmin();
+    }
+    match /themes/draft {
+      allow read, write: if isAdmin();
+    }
+    match /animations/draft {
+      allow read, write: if isAdmin();
+    }
+    match /sections/draft {
+      allow read, write: if isAdmin();
+    }
+    match /publishHistory/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Public CMS collections (published items readable publicly, all items manageable by admin)
+    match /services/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /projects/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /testimonials/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /teamMembers/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /technologies/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /faqs/{docId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Enquiries: public can create with valid payload, only admin can read/update/delete
+    match /enquiries/{docId} {
+      allow create: if request.resource.data.keys().hasAll([
+          'fullName', 'email', 'phone', 'serviceRequired', 'budgetRange', 'projectDescription', 'status'
+        ])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.email is string
+        && request.resource.data.projectDescription is string
+        && request.resource.data.projectDescription.size() >= 15
+        && request.resource.data.status == 'New';
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Media metadata, activity logs, and adminUsers (admin only)
+    match /media/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /activityLogs/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /adminUsers/{uid} {
+      allow read: if isAuthenticated() && request.auth.uid == uid;
+      allow write: if false; // Manage adminUsers strictly via Firebase Console or Admin SDK
+    }
+  }
+}
