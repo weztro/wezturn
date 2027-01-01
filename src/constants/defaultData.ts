@@ -30,7 +30,7 @@ export const DEFAULT_DARK_THEME: ThemeConfig = {
   borderRadius: "xl",
   shadowIntensity: "subtle",
   fontFamily: "var(--font-inter), system-ui, sans-serif",
-  headingFontFamily: "var(--font-inter), system-ui, sans-serif",
+  headingFontFamily: "var(--font-space-grotesk), system-ui, sans-serif",
   baseFontSize: 16,
   globalSpacing: "comfortable",
 };
@@ -297,7 +297,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   footer: {
     description:
       "A creative software engineering team transforming business ideas into high-impact websites, apps, and custom digital products.",
-    copyrightText: `© ${new Date().getFullYear()} WEZTURN. All rights reserved.`,
+    copyrightText: "© 2027 WEZTURN. All rights reserved.",
     showServices: true,
     showNavigation: true,
   },

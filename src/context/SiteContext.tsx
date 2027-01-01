@@ -135,10 +135,13 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         "--wz-shadow",
         SHADOW_MAP[effectiveTheme.shadowIntensity] || SHADOW_MAP.medium
       );
-      root.style.setProperty("--wz-font-body", effectiveTheme.fontFamily);
+      root.style.setProperty(
+        "--wz-font-body",
+        "var(--font-inter), system-ui, sans-serif"
+      );
       root.style.setProperty(
         "--wz-font-heading",
-        effectiveTheme.headingFontFamily
+        "var(--font-space-grotesk), system-ui, sans-serif"
       );
       root.style.setProperty(
         "--wz-font-size",

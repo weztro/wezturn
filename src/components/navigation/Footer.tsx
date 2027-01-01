@@ -131,7 +131,7 @@ export function Footer() {
           className="mt-12 flex flex-col gap-4 border-t pt-8 text-xs sm:flex-row sm:items-center sm:justify-between"
           style={{ borderColor: "var(--wz-border)", color: "var(--wz-muted)" }}
         >
-          <p>{settings.footer.copyrightText}</p>
+          <p suppressHydrationWarning>{settings.footer.copyrightText}</p>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/privacy-policy" className="hover:text-[var(--wz-text)]">
               Privacy Policy

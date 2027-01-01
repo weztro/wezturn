@@ -41,24 +41,21 @@ export default function PublicLayout({
   return (
     <div className="relative min-h-screen flex flex-col">
       <ScrollProgressBar />
-      <Navbar />
 
-      {/* Main Content offset for fixed left sidebar on desktop */}
-      <div className="flex-1 flex flex-col lg:pl-64 min-w-0">
-        {/* Top Blue Announcement Strip (matching OneHostMarket top bar) */}
-        <div className="bg-[#1D4ED8] text-white px-4 py-2 text-center text-xs sm:text-sm font-medium flex flex-wrap items-center justify-center gap-3">
-          <span>{settings.tagline}</span>
-          <Link
-            href="/contact"
-            className="rounded-full bg-white text-[#0F172A] px-3 py-0.5 text-[11px] font-bold hover:bg-blue-50 transition-colors"
-          >
-            Start a Project
-          </Link>
-        </div>
-
-        <main className="flex-1">{children}</main>
-        <Footer />
+      {/* Top Blue Announcement Strip */}
+      <div className="bg-[#1D4ED8] text-white px-4 py-2 text-center text-xs sm:text-sm font-medium flex flex-wrap items-center justify-center gap-3">
+        <span>{settings.tagline}</span>
+        <Link
+          href="/contact"
+          className="rounded-full bg-white text-[#0F172A] px-3 py-0.5 text-[11px] font-bold hover:bg-blue-50 transition-colors"
+        >
+          Start a Project
+        </Link>
       </div>
+
+      <Navbar />
+      <main className="flex-1">{children}</main>
+      <Footer />
     </div>
   );
 }

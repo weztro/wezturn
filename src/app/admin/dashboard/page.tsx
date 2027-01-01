@@ -212,31 +212,31 @@ export default function AdminDashboardPage() {
             <h2 className="font-bold">Quick Actions</h2>
             <div className="grid grid-cols-2 gap-3">
               <Link
-                href="/admin/website/theme"
-                className="rounded-xl border border-slate-800 p-4 hover:border-[#4169FF] transition-colors space-y-2"
+                href="/admin/projects"
+                className="rounded-xl border border-slate-800 p-4 hover:border-[#2563EB] transition-colors space-y-2"
               >
-                <Palette className="h-5 w-5 text-[#4169FF]" />
-                <p className="text-xs font-semibold">Theme Editor</p>
+                <FolderKanban className="h-5 w-5 text-[#2563EB]" />
+                <p className="text-xs font-semibold">Manage Projects</p>
               </Link>
               <Link
-                href="/admin/website/animations"
-                className="rounded-xl border border-slate-800 p-4 hover:border-[#7957FF] transition-colors space-y-2"
+                href="/admin/services"
+                className="rounded-xl border border-slate-800 p-4 hover:border-[#2563EB] transition-colors space-y-2"
               >
-                <Sparkles className="h-5 w-5 text-[#7957FF]" />
-                <p className="text-xs font-semibold">Animation Center</p>
+                <Briefcase className="h-5 w-5 text-[#2563EB]" />
+                <p className="text-xs font-semibold">Manage Services</p>
               </Link>
               <Link
-                href="/admin/sections"
-                className="rounded-xl border border-slate-800 p-4 hover:border-[#30D5E8] transition-colors space-y-2"
+                href="/admin/website/header"
+                className="rounded-xl border border-slate-800 p-4 hover:border-[#2563EB] transition-colors space-y-2"
               >
-                <Briefcase className="h-5 w-5 text-[#30D5E8]" />
-                <p className="text-xs font-semibold">Section Manager</p>
+                <Sparkles className="h-5 w-5 text-[#2563EB]" />
+                <p className="text-xs font-semibold">Ticker & Nav</p>
               </Link>
               <Link
                 href="/admin/media"
-                className="rounded-xl border border-slate-800 p-4 hover:border-emerald-400 transition-colors space-y-2"
+                className="rounded-xl border border-slate-800 p-4 hover:border-[#2563EB] transition-colors space-y-2"
               >
-                <FolderKanban className="h-5 w-5 text-emerald-400" />
+                <Palette className="h-5 w-5 text-emerald-600" />
                 <p className="text-xs font-semibold">Media Library</p>
               </Link>
             </div>

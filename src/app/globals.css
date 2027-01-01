@@ -18,7 +18,7 @@
   --wz-radius: 1rem;
   --wz-shadow: 0 20px 50px -15px rgba(8, 11, 22, 0.6);
   --wz-font-body: var(--font-inter), system-ui, sans-serif;
-  --wz-font-heading: var(--font-inter), system-ui, sans-serif;
+  --wz-font-heading: var(--font-space-grotesk), system-ui, sans-serif;
   --wz-font-size: 16px;
 }
 
@@ -94,4 +94,47 @@ h1, h2, h3, h4, h5, h6 {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--wz-primary);
+}
+
+/* Light-mode SaaS styling for Admin CMS pages */
+.wz-admin-light input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+.wz-admin-light textarea,
+.wz-admin-light select {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+.wz-admin-light input:focus,
+.wz-admin-light textarea:focus,
+.wz-admin-light select:focus {
+  background-color: #FFFFFF !important;
+  border-color: #2563EB !important;
+}
+.wz-admin-light .bg-slate-900\/40,
+.wz-admin-light .bg-slate-900\/60,
+.wz-admin-light .bg-slate-950\/60 {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+}
+.wz-admin-light .border-slate-800\/80,
+.wz-admin-light .border-slate-800,
+.wz-admin-light .border-slate-700,
+.wz-admin-light .border-slate-700\/60 {
+  border-color: #E2E8F0 !important;
+}
+.wz-admin-light .bg-slate-800 {
+  background-color: #F1F5F9 !important;
+  color: #334155 !important;
+}
+.wz-admin-light .text-rose-400 {
+  color: #E11D48 !important;
+}
+.wz-admin-light .text-rose-300 {
+  color: #BE123C !important;
+}
+.wz-admin-light .text-emerald-400 {
+  color: #059669 !important;
+}
+.wz-admin-light .text-\[\#30D5E8\] {
+  color: #2563EB !important;
 }
