@@ -134,9 +134,8 @@ export function HeroSection({ section }: { section?: SectionConfig }) {
 
             <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.1] text-white">
               {leadingWords}{" "}
-              <span className="text-[#8AB4F8]">{highlightWord}</span>{" "}
-              <span className="inline-block -rotate-2 rounded-lg bg-[#2563EB] px-3 py-0.5 font-mono text-[0.82em] font-bold text-white shadow-[4px_4px_0_rgba(147,197,253,0.45)]">
-                {lastWord}
+              <span className="text-[#60A5FA]">
+                {highlightWord} {lastWord}
               </span>
             </h1>
 

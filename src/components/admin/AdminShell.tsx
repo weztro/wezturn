@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  BarChart3,
   Briefcase,
   Check,
   ChevronRight,
@@ -44,6 +45,7 @@ const NAV_GROUPS = [
     items: [
       { label: "Projects", href: "/admin/projects", icon: FolderKanban },
       { label: "Services", href: "/admin/services", icon: Briefcase },
+      { label: "Trust & Stats", href: "/admin/stats", icon: BarChart3 },
       { label: "Testimonials", href: "/admin/testimonials", icon: MessageSquareQuote },
       { label: "Team", href: "/admin/team", icon: Users },
       { label: "FAQs", href: "/admin/faqs", icon: HelpCircle },
