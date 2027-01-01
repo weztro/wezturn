@@ -197,7 +197,7 @@ export function HeroSection({ section }: { section?: SectionConfig }) {
             }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="lg:col-span-5"
+            className="hidden lg:block lg:col-span-5"
           >
             <div className="rounded-2xl border border-white/15 bg-[#081229]/95 shadow-2xl backdrop-blur-xl overflow-hidden">
               {/* Window Top Bar */}
