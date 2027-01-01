@@ -2,57 +2,10 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, MessageSquareQuote, Star } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { AnimatedReveal } from "@/components/animations/MotionPrimitives";
 import type { SectionConfig, TestimonialItem } from "@/types/cms";
-
-const PREVIEW_PLACEHOLDERS: TestimonialItem[] = [
-  {
-    id: "ph-1",
-    clientName: "Verified Client Slot",
-    designation: "Add real feedback in Admin",
-    company: "Testimonials CMS",
-    profileImage: "",
-    feedback: "Publish your first verified client review in /admin/testimonials to display it here.",
-    rating: 5,
-    published: true,
-    order: 0,
-  },
-  {
-    id: "ph-2",
-    clientName: "Client Story Slot",
-    designation: "Placeholder Preview",
-    company: "WEZTURN",
-    profileImage: "",
-    feedback: "Each published review automatically scrolls in this 2-column layout.",
-    rating: 5,
-    published: true,
-    order: 1,
-  },
-  {
-    id: "ph-3",
-    clientName: "Partner Feedback Slot",
-    designation: "Placeholder Preview",
-    company: "WEZTURN",
-    profileImage: "",
-    feedback: "Supports client name, role, company, avatar, and 1–5 star ratings.",
-    rating: 5,
-    published: true,
-    order: 2,
-  },
-  {
-    id: "ph-4",
-    clientName: "Customer Review Slot",
-    designation: "Placeholder Preview",
-    company: "WEZTURN",
-    profileImage: "",
-    feedback: "Manage, reorder, publish, or hide reviews anytime from the Admin Panel.",
-    rating: 5,
-    published: true,
-    order: 3,
-  },
-];
 
 function ReviewCard({ item }: { item: TestimonialItem }) {
   return (
@@ -110,8 +63,6 @@ export function TestimonialsSection({ section }: { section?: SectionConfig }) {
   const prefersReduced = useReducedMotion();
 
   const hasReal = testimonials.length > 0;
-  const sourceItems = hasReal ? testimonials : PREVIEW_PLACEHOLDERS;
-
   const avgRating = hasReal
     ? (
         testimonials.reduce((sum, t) => sum + (t.rating || 5), 0) /
@@ -119,7 +70,13 @@ export function TestimonialsSection({ section }: { section?: SectionConfig }) {
       ).toFixed(1)
     : null;
 
-  const stream = [...sourceItems, ...sourceItems];
+  // Ensure one half-track is always wider than the container (>= 4 cards)
+  // so the -50% infinite loop never leaves an empty gap on the right.
+  const repeatCount = hasReal ? Math.max(1, Math.ceil(4 / testimonials.length)) : 0;
+  const baseGroup = hasReal
+    ? Array.from({ length: repeatCount }, () => testimonials).flat()
+    : [];
+  const stream = hasReal ? [...baseGroup, ...baseGroup] : [];
 
   return (
     <section id="testimonials" className="relative py-20 sm:py-28 overflow-hidden">
@@ -135,17 +92,16 @@ export function TestimonialsSection({ section }: { section?: SectionConfig }) {
               {section?.title || "What Our Clients Say."}
             </h2>
 
-            {/* Rating / Status Summary Strip */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm">
-              <div className="flex items-center gap-0.5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className="h-4 w-4 fill-emerald-500 text-emerald-500"
-                  />
-                ))}
-              </div>
-              {hasReal ? (
+            {hasReal && (
+              <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm">
+                <div className="flex items-center gap-0.5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="h-4 w-4 fill-emerald-500 text-emerald-500"
+                    />
+                  ))}
+                </div>
                 <span style={{ color: "var(--wz-muted)" }}>
                   <strong style={{ color: "var(--wz-text)" }}>
                     Average {avgRating} / 5
@@ -153,44 +109,55 @@ export function TestimonialsSection({ section }: { section?: SectionConfig }) {
                   · {testimonials.length} verified{" "}
                   {testimonials.length === 1 ? "review" : "reviews"}
                 </span>
-              ) : (
-                <span style={{ color: "var(--wz-muted)" }}>
-                  Placeholder layout · Add verified reviews in Admin
-                </span>
-              )}
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline"
-              >
-                <span>Work with us</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline"
+                >
+                  <span>Work with us</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )}
           </div>
         </AnimatedReveal>
 
-        {/* Horizontal Infinite Scrolling Reviews */}
-        <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <motion.div
-            className="flex w-max gap-6 py-2"
-            animate={
-              animations.enabled && !prefersReduced
-                ? { x: ["0%", "-50%"] }
-                : undefined
-            }
-            transition={{
-              duration: 30,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          >
-            {stream.map((item, idx) => (
-              <div key={`${item.id}-${idx}`} className="w-[310px] sm:w-[360px] shrink-0">
-                <ReviewCard item={item} />
-              </div>
-            ))}
-          </motion.div>
-        </div>
+        {hasReal ? (
+          <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <motion.div
+              className="flex w-max py-2"
+              animate={
+                animations.enabled && !prefersReduced
+                  ? { x: ["0%", "-50%"] }
+                  : undefined
+              }
+              transition={{
+                duration: Math.max(20, baseGroup.length * 7),
+                repeat: Infinity,
+                ease: "linear",
+              }}
+            >
+              {stream.map((item, idx) => (
+                <div
+                  key={`${item.id}-${idx}`}
+                  className="w-[310px] sm:w-[360px] shrink-0 pr-6"
+                >
+                  <ReviewCard item={item} />
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        ) : (
+          <div className="wz-surface max-w-xl mx-auto p-8 text-center space-y-3">
+            <MessageSquareQuote className="h-8 w-8 mx-auto text-[var(--wz-primary)] opacity-80" />
+            <p className="text-sm" style={{ color: "var(--wz-muted)" }}>
+              No client testimonials published yet. Add verified client reviews in{" "}
+              <Link href="/admin/testimonials" className="text-[#2563EB] font-semibold hover:underline">
+                /admin/testimonials
+              </Link>
+              .
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Copy, Eye, EyeOff, Plus, Save, Star, Trash2 } from "lucide-react";
+import { Copy, ExternalLink, Eye, EyeOff, Plus, Save, Star, Trash2, Upload } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { useAdminAuth } from "@/context/AdminAuthContext";
+import { fileToCompressedBase64 } from "@/lib/imageBase64";
 import {
   deleteProject,
   getProjects,
@@ -110,16 +111,48 @@ export default function AdminProjectsPage() {
               </select>
               <input
                 className={inputClass}
-                placeholder="Cover Image URL (from Media Library)"
-                value={editing.coverImage}
-                onChange={(e) => setEditing({ ...editing, coverImage: e.target.value })}
-              />
-              <input
-                className={inputClass}
                 placeholder="Project URL (https://...)"
                 value={editing.projectUrl}
                 onChange={(e) => setEditing({ ...editing, projectUrl: e.target.value })}
               />
+              <div className="sm:col-span-2 rounded-lg border border-slate-200 p-3 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold">
+                    Cover Image (Stored as Base64 in Firestore)
+                  </span>
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white">
+                    <Upload className="h-3.5 w-3.5" />
+                    <span>Upload Cover Image</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const { dataUrl } = await fileToCompressedBase64(file, 1200, 0.78);
+                        setEditing({ ...editing, coverImage: dataUrl });
+                      }}
+                    />
+                  </label>
+                </div>
+                {editing.coverImage && (
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={editing.coverImage}
+                      alt="Cover preview"
+                      className="h-16 w-28 rounded-lg object-cover border border-slate-200"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setEditing({ ...editing, coverImage: "" })}
+                      className="text-xs text-rose-600 hover:underline"
+                    >
+                      Remove Cover
+                    </button>
+                  </div>
+                )}
+              </div>
               <input
                 className={inputClass}
                 placeholder="Client Name (optional)"
@@ -223,6 +256,17 @@ export default function AdminProjectsPage() {
                     {item.category}
                   </span>
                   {item.featured && <Star className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />}
+                  {item.projectUrl && (
+                    <a
+                      href={item.projectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#2563EB] hover:underline"
+                    >
+                      <span>Live</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
                 <p className="text-xs opacity-65 max-w-xl truncate">{item.description}</p>
               </div>

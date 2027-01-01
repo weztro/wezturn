@@ -10,14 +10,13 @@ import {
   Loader2,
   Play,
   Smartphone,
-  Terminal,
   TerminalSquare,
   Zap,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import type { SectionConfig } from "@/types/cms";
 
-type CodeTabId = "web" | "mobile" | "custom";
+type CodeTabId = "web" | "mobile";
 type StudioTabId = CodeTabId | "output";
 
 interface CodePreset {
@@ -78,30 +77,6 @@ const CODE_PRESETS: CodePreset[] = [
       "✓ Enabled offline-first local cache & sync",
       "✓ Verified 60fps gestures & push notifications",
       "📱 Ready for App Store & Google Play",
-    ],
-  },
-  {
-    id: "custom",
-    label: "Custom",
-    icon: Terminal,
-    file: "pipeline.ts",
-    codeLines: [
-      'import { createPipeline } from "@wezturn/cloud";',
-      "",
-      "export default createPipeline({",
-      '  integrations: ["Stripe", "CRM", "Webhooks"],',
-      '  roleAccess: "Admin + Staff RBAC",',
-      '  auditLogs: true,',
-      '  autoScale: "Cloud Run",',
-      "});",
-    ],
-    outputBadge: "Pipeline Active",
-    outputSummary: "Automated workflows, billing webhooks, and role-based access online.",
-    outputLogs: [
-      "✓ Verified webhook signatures & API schemas",
-      "✓ Enforced role-based access control",
-      "✓ Enabled automated CSV exports & audit logs",
-      "⚡ Automation pipeline running",
     ],
   },
 ];
@@ -391,55 +366,6 @@ export function HeroSection({ section }: { section?: SectionConfig }) {
                               </motion.div>
                             ))}
                           </div>
-                        </motion.div>
-                      </div>
-                    )}
-
-                    {selectedPreset.id === "custom" && (
-                      <div className="rounded-xl border border-white/10 bg-[#0B1836] p-4 flex items-center justify-between gap-2">
-                        {/* Node 1 */}
-                        <motion.div
-                          animate={{ scale: [1, 1.08, 1] }}
-                          transition={{ duration: 2, repeat: Infinity }}
-                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/25 border border-[#60A5FA]/40 text-[#60A5FA]"
-                        >
-                          <Terminal className="h-5 w-5" />
-                        </motion.div>
-
-                        {/* Flowing Pulse 1 */}
-                        <div className="relative h-1.5 flex-1 rounded-full bg-white/10 overflow-hidden">
-                          <motion.div
-                            animate={{ x: ["-40%", "140%"] }}
-                            transition={{ duration: 1.4, repeat: Infinity, ease: "linear" }}
-                            className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#60A5FA] to-transparent"
-                          />
-                        </div>
-
-                        {/* Node 2 */}
-                        <motion.div
-                          animate={{ scale: [1, 1.08, 1] }}
-                          transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/25 border border-[#60A5FA]/40 text-white"
-                        >
-                          <Zap className="h-5 w-5" />
-                        </motion.div>
-
-                        {/* Flowing Pulse 2 */}
-                        <div className="relative h-1.5 flex-1 rounded-full bg-white/10 overflow-hidden">
-                          <motion.div
-                            animate={{ x: ["-40%", "140%"] }}
-                            transition={{ duration: 1.4, repeat: Infinity, ease: "linear", delay: 0.45 }}
-                            className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-emerald-400 to-transparent"
-                          />
-                        </div>
-
-                        {/* Node 3 */}
-                        <motion.div
-                          animate={{ scale: [1, 1.1, 1] }}
-                          transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-                          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300"
-                        >
-                          <CheckCircle2 className="h-5 w-5" />
                         </motion.div>
                       </div>
                     )}

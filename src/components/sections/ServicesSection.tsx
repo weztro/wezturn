@@ -42,7 +42,7 @@ export function ServicesSection({ section }: { section?: SectionConfig }) {
           </div>
         </AnimatedReveal>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-wrap justify-center gap-6">
           {services.map((service, idx) => {
             const isFeatured = idx === 1;
             return (
@@ -55,7 +55,7 @@ export function ServicesSection({ section }: { section?: SectionConfig }) {
                   duration: animations.duration,
                   delay: idx * (animations.staggerInterval || 0.06),
                 }}
-                className={`group relative p-6 flex flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
+                className={`group relative w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] p-6 flex flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
                   isFeatured
                     ? "bg-[#08142C] text-white border-[#1E3A8A] shadow-xl"
                     : "wz-surface hover:border-[var(--wz-primary)]"

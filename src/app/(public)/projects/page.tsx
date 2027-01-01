@@ -27,7 +27,7 @@ export default function ProjectsPage() {
       : projects.filter((p) => p.category === category);
 
   return (
-    <div className="pt-32 pb-20">
+    <div className="pt-12 sm:pt-16 pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         <AnimatedReveal>
           <div className="max-w-3xl space-y-4">
@@ -88,7 +88,7 @@ export default function ProjectsPage() {
                   <img
                     src={project.coverImage}
                     alt={project.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">

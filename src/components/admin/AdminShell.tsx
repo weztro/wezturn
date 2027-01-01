@@ -8,6 +8,7 @@ import {
   Check,
   ChevronRight,
   ExternalLink,
+  Eye,
   FolderKanban,
   Globe,
   HelpCircle,
@@ -34,6 +35,7 @@ const NAV_GROUPS = [
     title: "Overview",
     items: [
       { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+      { label: "Site Visitors", href: "/admin/visitors", icon: Eye },
       { label: "Enquiries", href: "/admin/enquiries", icon: Inbox },
     ],
   },

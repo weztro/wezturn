@@ -107,7 +107,7 @@ export function ProjectsSection({ section }: { section?: SectionConfig }) {
                     <img
                       src={project.coverImage}
                       alt={project.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
@@ -168,13 +168,27 @@ export function ProjectsSection({ section }: { section?: SectionConfig }) {
                       <span style={{ color: "var(--wz-muted)" }}>
                         {project.completionDate}
                       </span>
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-1 font-semibold text-[var(--wz-accent)]"
-                      >
-                        <span>View Case Study</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
+                      <div className="flex items-center gap-3">
+                        {project.projectUrl && (
+                          <a
+                            href={project.projectUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-semibold hover:underline"
+                            style={{ color: "var(--wz-text)" }}
+                          >
+                            <span>Live Site</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="inline-flex items-center gap-1 font-semibold text-[var(--wz-primary)]"
+                        >
+                          <span>Details</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>

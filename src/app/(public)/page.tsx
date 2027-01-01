@@ -6,12 +6,12 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { HeroTickerBar } from "@/components/sections/HeroTickerBar";
 import { TrustSection } from "@/components/sections/TrustSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
+import { WhatMakesUsDifferentSection } from "@/components/sections/WhatMakesUsDifferentSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
-import { TechnologiesSection } from "@/components/sections/TechnologiesSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { PuzzleShowcaseSection } from "@/components/sections/PuzzleShowcaseSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import type { SectionConfig } from "@/types/cms";
 
@@ -33,19 +33,29 @@ export default function HomePage() {
       case "services":
         return <ServicesSection key={sec.id} section={sec} />;
       case "projects":
-        return <ProjectsSection key={sec.id} section={sec} />;
+        return null;
       case "whyChoose":
-        return <WhyChooseSection key={sec.id} section={sec} />;
+        return (
+          <React.Fragment key={sec.id}>
+            <WhyChooseSection section={sec} />
+            <WhatMakesUsDifferentSection />
+          </React.Fragment>
+        );
       case "process":
         return <ProcessSection key={sec.id} section={sec} />;
       case "technologies":
-        return <TechnologiesSection key={sec.id} section={sec} />;
+        return null;
       case "testimonials":
         return <TestimonialsSection key={sec.id} section={sec} />;
       case "faq":
         return <FaqSection key={sec.id} section={sec} />;
       case "finalCta":
-        return <FinalCtaSection key={sec.id} section={sec} />;
+        return (
+          <React.Fragment key={sec.id}>
+            <PuzzleShowcaseSection />
+            <FinalCtaSection section={sec} />
+          </React.Fragment>
+        );
       default:
         return null;
     }

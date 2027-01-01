@@ -40,6 +40,7 @@ import type {
   TechnologyItem,
   TestimonialItem,
   ThemeConfig,
+  VisitorRecord,
 } from "@/types/cms";
 
 export type PublishTarget = "published" | "draft";
@@ -362,6 +363,41 @@ export async function getActivityLogs(maxItems = 50): Promise<ActivityLog[]> {
     query(collection(db, "activityLogs"), orderBy("timestamp", "desc"), limit(maxItems))
   );
   return snap.docs.map((d) => ({ id: d.id, ...d.data() } as ActivityLog));
+}
+
+export async function recordPageVisit(path: string): Promise<void> {
+  if (typeof window === "undefined") return;
+  try {
+    let sessionId = sessionStorage.getItem("wezturn_sid");
+    if (!sessionId) {
+      sessionId = `sid-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      sessionStorage.setItem("wezturn_sid", sessionId);
+    }
+
+    const width = window.innerWidth;
+    const device: VisitorRecord["device"] =
+      width < 640 ? "Mobile" : width < 1024 ? "Tablet" : "Desktop";
+
+    const id = `vis-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const record: VisitorRecord = {
+      id,
+      path: path || "/",
+      referrer: document.referrer || "Direct",
+      device,
+      sessionId,
+      timestamp: new Date().toISOString(),
+    };
+    await setDoc(doc(db, "siteVisitors", id), record);
+  } catch {
+    // Non-blocking visitor analytics
+  }
+}
+
+export async function getSiteVisitors(maxItems = 250): Promise<VisitorRecord[]> {
+  const snap = await getDocs(
+    query(collection(db, "siteVisitors"), orderBy("timestamp", "desc"), limit(maxItems))
+  );
+  return snap.docs.map((d) => ({ id: d.id, ...d.data() } as VisitorRecord));
 }
 
 export async function publishAllDrafts(adminEmail: string): Promise<void> {

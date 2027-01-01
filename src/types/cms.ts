@@ -348,6 +348,15 @@ export interface ActivityLog {
   timestamp: string;
 }
 
+export interface VisitorRecord {
+  id: string;
+  path: string;
+  referrer: string;
+  device: "Desktop" | "Tablet" | "Mobile";
+  sessionId: string;
+  timestamp: string;
+}
+
 export interface CmsSnapshot {
   settings: SiteSettings;
   theme: ThemeConfig;

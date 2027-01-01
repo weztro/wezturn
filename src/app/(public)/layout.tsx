@@ -1,11 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/navigation/Footer";
 import { ScrollProgressBar } from "@/components/animations/MotionPrimitives";
 import { useSite } from "@/context/SiteContext";
+import { recordPageVisit } from "@/lib/firestore/cmsService";
 
 export default function PublicLayout({
   children,
@@ -13,6 +15,13 @@ export default function PublicLayout({
   children: React.ReactNode;
 }) {
   const { settings, isPreview } = useSite();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!isPreview && pathname) {
+      recordPageVisit(pathname);
+    }
+  }, [pathname, isPreview]);
 
   if (settings.maintenanceMode && !isPreview) {
     return (
@@ -43,7 +52,7 @@ export default function PublicLayout({
       <ScrollProgressBar />
 
       {/* Top Blue Announcement Strip */}
-      <div className="bg-[#1D4ED8] text-white px-4 py-2 text-center text-xs sm:text-sm font-medium flex flex-wrap items-center justify-center gap-3">
+      <div className="relative z-20 bg-[#1D4ED8] text-white px-4 py-2 text-center text-xs sm:text-sm font-medium flex flex-wrap items-center justify-center gap-3">
         <span>{settings.tagline}</span>
         <Link
           href="/contact"
@@ -54,8 +63,10 @@ export default function PublicLayout({
       </div>
 
       <Navbar />
-      <main className="flex-1">{children}</main>
-      <Footer />
+      <main className="relative z-10 flex-1">{children}</main>
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }

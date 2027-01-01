@@ -89,6 +89,13 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Site visitors: public can record page visits, only admin can read/delete
+    match /siteVisitors/{docId} {
+      allow create: if request.resource.data.keys().hasAll(['path', 'timestamp', 'sessionId'])
+        && request.resource.data.path is string;
+      allow read, delete: if isAdmin();
+    }
+
     // Media metadata, activity logs, and adminUsers (admin only)
     match /media/{docId} {
       allow read, write: if isAdmin();

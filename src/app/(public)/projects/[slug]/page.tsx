@@ -32,11 +32,11 @@ export default function ProjectDetailPage({
   }
 
   return (
-    <div className="pt-32 pb-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="pt-12 sm:pt-16 pb-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-sm font-medium hover:text-[var(--wz-accent)]"
+          className="inline-flex items-center gap-2 text-sm font-medium hover:text-[var(--wz-primary)]"
         >
           <ArrowLeft className="h-4 w-4" />
           All Projects
@@ -71,21 +71,21 @@ export default function ProjectDetailPage({
 
         {/* Cover Visual */}
         <div
-          className="wz-surface overflow-hidden aspect-[16/9] flex items-center justify-center"
+          className="wz-surface overflow-hidden aspect-[16/10] flex items-center justify-center"
           style={{
             background:
-              "linear-gradient(135deg, color-mix(in srgb, var(--wz-primary) 28%, var(--wz-surface)), color-mix(in srgb, var(--wz-secondary) 24%, var(--wz-bg)))",
+              "linear-gradient(135deg, color-mix(in srgb, var(--wz-primary) 12%, var(--wz-surface)), color-mix(in srgb, var(--wz-secondary) 10%, var(--wz-bg)))",
           }}
         >
           {project.coverImage ? (
             <img
               src={project.coverImage}
               alt={project.title}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-top"
             />
           ) : (
             <div className="text-center space-y-3 p-8">
-              <Layers className="h-14 w-14 mx-auto text-[var(--wz-accent)] opacity-80" />
+              <Layers className="h-14 w-14 mx-auto text-[var(--wz-primary)] opacity-80" />
               <p className="text-sm font-mono uppercase tracking-widest opacity-75">
                 {project.title}
               </p>
